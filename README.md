@@ -1,35 +1,70 @@
-# React + TypeScript + Vite
+# AI Document Platform — React Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React frontend for the AI Document Platform. Communicates with the FastAPI backend to upload documents, generate embeddings, search document content, and ask questions using RAG.
 
-Currently, two official plugins are available:
+## Technologies
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- TypeScript
+- Vite
+- React Markdown
+- Remark GFM
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js
+- npm
+- AI Document Platform FastAPI backend
 
-## Expanding the Oxlint configuration
+## Local Setup
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Install dependencies:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+    cd ~/projects/ai-backend-platform-react
+    npm install
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Start Development Server
 
-cd ~/projects/ai-backend-platform-react
-npm run dev
+    npm run dev
+
+Vite displays the local development URL in the terminal, normally:
+
+    http://localhost:5173/
+
+Keep this terminal running while using the frontend.
+
+## Stop Development Server
+
+Press Ctrl+C in the terminal running Vite.
+
+## Build for Production
+
+    npm run build
+
+## Preview Production Build
+
+    npm run preview
+
+## Lint
+
+    npm run lint
+
+## Project Structure
+
+    src/
+      components/
+        AskDocument.tsx
+        DocumentUpload.tsx
+        EmbedDocument.tsx
+      App.tsx
+      App.css
+      index.css
+      main.tsx
+
+## Production
+
+Public application:
+
+https://skyebeau.com/ai-backend-platform-react/
+
+The production frontend is served separately from the FastAPI backend.
