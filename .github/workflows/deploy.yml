@@ -30,7 +30,8 @@ jobs:
         run: uv sync --project backend --locked --all-groups
 
       - name: Run tests
-        run: uv run --project backend pytest -q
+        working-directory: backend
+        run: uv run pytest -q
 
       - name: Set up Node
         uses: actions/setup-node@v4
