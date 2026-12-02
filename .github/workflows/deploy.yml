@@ -79,6 +79,15 @@ jobs:
           scp -i ~/.ssh/deploy_key -o IdentitiesOnly=yes ai-document-platform-release.tar.gz \
             "$VPS_USER@$VPS_HOST:/tmp/ai-document-platform-release.tar.gz"
 
+      - name: Identify deployment account
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "$VPS_USER@$VPS_HOST" \
+            'echo "REMOTE HOST:"; hostname; echo "REMOTE ACCOUNT:"; id; echo "SUDO RULES:"; sudo -n -l 2>&1 || true'
+
       - name: Deploy
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
