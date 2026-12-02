@@ -93,12 +93,4 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$VPS_USER@$VPS_HOST" 'sudo bash -s' <<'REMOTE'
-          set -Eeuo pipefail
-          STAGE="$(mktemp -d /tmp/ai-document-platform-deploy.XXXXXX)"
-          trap 'rm -rf "$STAGE"; rm -f /tmp/ai-document-platform-release.tar.gz' EXIT
-          tar -xzf /tmp/ai-document-platform-release.tar.gz \
-            -C "$STAGE" deploy/deploy-ai-document-platform
-          chmod 0755 "$STAGE/deploy/deploy-ai-document-platform"
-          "$STAGE/deploy/deploy-ai-document-platform"
-          REMOTE
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$VPS_USER@$VPS_HOST" 'sudo /usr/local/sbin/deploy-ai-document-platform'
