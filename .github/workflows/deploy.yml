@@ -54,7 +54,7 @@ jobs:
             --exclude='__pycache__' \
             --exclude='.pytest_cache' \
             --exclude='node_modules' \
-            backend frontend/dist
+            backend frontend/dist deploy
 
       - name: Configure SSH
         env:
@@ -81,5 +81,12 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          ssh "$VPS_USER@$VPS_HOST" \
-            'sudo -n /usr/local/sbin/deploy-ai-document-platform'
+          ssh "$VPS_USER@$VPS_HOST" 'sudo -n bash -s' <<'REMOTE'
+          set -Eeuo pipefail
+          STAGE="$(mktemp -d /tmp/ai-document-platform-deploy.XXXXXX)"
+          trap 'rm -rf "$STAGE"; rm -f /tmp/ai-document-platform-release.tar.gz' EXIT
+          tar -xzf /tmp/ai-document-platform-release.tar.gz \
+            -C "$STAGE" deploy/deploy-ai-document-platform
+          chmod 0755 "$STAGE/deploy/deploy-ai-document-platform"
+          "$STAGE/deploy/deploy-ai-document-platform"
+          REMOTE
