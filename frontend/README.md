@@ -1,4 +1,4 @@
-# AI Document Platform — React Frontend
+# AI Document Platform — Frontend
 
 React frontend for the AI Document Platform. Communicates with the FastAPI backend to upload documents, generate embeddings, search document content, and ask questions using RAG.
 
@@ -14,34 +14,30 @@ React frontend for the AI Document Platform. Communicates with the FastAPI backe
 
 - Node.js
 - npm
-- AI Document Platform FastAPI backend
+- AI Document Platform backend
 
-## Local Setup
+## Local setup
 
-Install dependencies:
+From the repository root:
 
-    cd ~/projects/ai-backend-platform-react
-    npm install
+    cd frontend
+    npm ci
 
-## Start Development Server
+## Development server
 
     npm run dev
 
-Vite displays the local development URL in the terminal, normally:
+Vite normally serves the development frontend at:
 
     http://localhost:5173/
 
-Keep this terminal running while using the frontend.
+The Vite development proxy forwards `/api` requests to the local backend at `127.0.0.1:8000`.
 
-## Stop Development Server
-
-Press Ctrl+C in the terminal running Vite.
-
-## Build for Production
+## Build
 
     npm run build
 
-## Preview Production Build
+## Preview production build
 
     npm run preview
 
@@ -49,7 +45,7 @@ Press Ctrl+C in the terminal running Vite.
 
     npm run lint
 
-## Project Structure
+## Project structure
 
     src/
       components/
@@ -63,8 +59,8 @@ Press Ctrl+C in the terminal running Vite.
 
 ## Production
 
-Public application:
+The public application is:
 
-https://skyebeau.com/ai-backend-platform-react/
+    https://skyebeau.com/ai-document-platform/
 
-The production frontend is served separately from the FastAPI backend.
+The production frontend is built into `frontend/dist` and deployed to `/var/www/ai-document-platform`.

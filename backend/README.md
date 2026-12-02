@@ -1,16 +1,15 @@
-# AI Backend Platform
+# AI Document Platform — Backend
 
-A Python backend for document processing, semantic search, and AI-powered question answering.
+Python backend for document ingestion, embedding, hybrid search, and AI-powered question answering.
 
 ## Features
 
 - Upload PDF, DOCX, TXT, and Markdown documents.
 - Extract text and split it into overlapping chunks.
-- Generate text embeddings using Ollama.
-- Store documents, chunks, and embeddings in PostgreSQL with pgvector.
-- Search document content using keyword and vector similarity.
-- Ask questions about uploaded documents.
-- Reprocess documents and regenerate embeddings.
+- Generate embeddings and store them in PostgreSQL with pgvector.
+- Hybrid keyword and vector search.
+- Ask questions about uploaded documents using retrieval-augmented generation.
+- AI assistant with tool calling.
 - Automated backend tests.
 
 ## Technology
@@ -18,36 +17,31 @@ A Python backend for document processing, semantic search, and AI-powered questi
 - Python 3.14+
 - FastAPI and Uvicorn
 - PostgreSQL and pgvector
-- SQLAlchemy (async), asyncpg, and Alembic
-- Ollama
+- SQLAlchemy, asyncpg, and Alembic
+- Ollama and Groq provider support
 - Pydantic Settings
-- Pytest
+- uv and Pytest
 
 ## Requirements
 
-- Python 3.14 or later
-- PostgreSQL with the pgvector extension
-- Ollama with the configured embedding model
-- uv for dependency management
+- Python 3.14+
+- PostgreSQL with pgvector
+- uv
 
 ## Local setup
 
-Clone the repository:
+From the repository root:
 
-    git clone https://github.com/leblancr/ai-backend-platform.git
-    cd ai-backend-platform
-
-Install dependencies:
-
+    cd backend
     uv sync --locked
 
-Configure the required environment variables in a local `.env` file. Do not commit secrets.
+Configure `backend/.env` with the required database and AI-provider settings. Do not commit secrets.
 
-Apply database migrations:
+Apply migrations:
 
     uv run alembic upgrade head
 
-Start the development server:
+Start the API:
 
     uv run uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
@@ -62,33 +56,44 @@ Interactive documentation: http://127.0.0.1:8000/docs
 
 ## Tests
 
-    uv run pytest
+    uv run --locked python -m pytest -q
 
-## Production deployment
+## Local application deployment
 
-The production deployment uses Ubuntu, PostgreSQL with pgvector, uv, systemd, and Nginx.
+From the repository root, use the local deployment launcher:
 
-Deployment files:
+    ./deploy/deploy-local.sh
 
-- `deploy/ai-backend-platform.service`
-- `deploy/nginx-ai-backend-platform.conf`
+Stop the locally launched services with:
 
-The systemd service runs Uvicorn on `127.0.0.1:8000`. Nginx exposes the API under:
+    ./deploy/deploy-local.sh --stop
 
-    https://skyebeau.com/ai-backend-platform/
+The launcher uses the backend and frontend in this repository. It does not deploy to the VPS.
 
-The production `.env` file belongs in the application directory and must not be committed. Configure production database and AI-provider settings in that file.
+## VPS production deployment
 
-After deploying application changes:
+VPS deployments are performed by the GitHub Actions workflow:
 
-    uv sync --locked
-    uv run alembic upgrade head
-    sudo systemctl restart ai-backend-platform
+    .github/workflows/deploy.yml
 
-Check service status and logs:
+The workflow runs backend tests, builds the frontend, creates a release archive, and invokes the VPS deployment command.
 
-    sudo systemctl status ai-backend-platform
-    sudo journalctl -u ai-backend-platform -n 100 --no-pager
+Production layout:
+
+- Application releases: `/opt/ai-document-platform`
+- Backend configuration: `/etc/ai-document-platform/backend.env`
+- Frontend assets: `/var/www/ai-document-platform`
+- systemd service: `ai-document-platform.service`
+
+The backend listens on `127.0.0.1:8000`. Nginx serves the frontend at:
+
+    https://skyebeau.com/ai-document-platform/
+
+The API is exposed through:
+
+    https://skyebeau.com/api/
+
+Production secrets belong in `/etc/ai-document-platform/backend.env`, not in the repository.
 
 ## Health checks
 
@@ -104,7 +109,6 @@ Check service status and logs:
       models/
       schemas/
       services/
-    deploy/
     migrations/
     scripts/
     tests/
