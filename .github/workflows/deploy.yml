@@ -81,7 +81,7 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          ssh "$VPS_USER@$VPS_HOST" 'sudo -n bash -s' <<'REMOTE'
+          ssh "$VPS_USER@$VPS_HOST" 'sudo bash -s' <<'REMOTE'
           set -Eeuo pipefail
           STAGE="$(mktemp -d /tmp/ai-document-platform-deploy.XXXXXX)"
           trap 'rm -rf "$STAGE"; rm -f /tmp/ai-document-platform-release.tar.gz' EXIT
