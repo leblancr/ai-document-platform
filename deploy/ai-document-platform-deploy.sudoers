@@ -1,0 +1,1 @@
+ilya ALL=(root) NOPASSWD: /usr/local/bin/ai-document-platform-deploy

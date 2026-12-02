@@ -1,0 +1,9 @@
+      - name: Deploy AI Document Platform
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -Eeuo pipefail
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "$VPS_USER@$VPS_HOST" \
+            'sudo /usr/local/bin/ai-document-platform-deploy'

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SOURCE="$ROOT/deploy/ai-document-platform-deploy"
+SUDOERS_SOURCE="$ROOT/deploy/ai-document-platform-deploy.sudoers"
+TARGET=/usr/local/bin/ai-document-platform-deploy
+SUDOERS_TARGET=/etc/sudoers.d/ai-document-platform-deploy
+
+[[ "$EUID" -eq 0 ]] || { echo "Run this installer with sudo." >&2; exit 1; }
+[[ -f "$SOURCE" && -f "$SUDOERS_SOURCE" ]] || {
+    echo "Deployment command or sudoers file is missing from the repository." >&2
+    exit 1
+}
+
+install -o root -g root -m 0755 "$SOURCE" "$TARGET"
+install -o root -g root -m 0440 "$SUDOERS_SOURCE" "$SUDOERS_TARGET"
+visudo -cf "$SUDOERS_TARGET"
+echo "Installed $TARGET and validated $SUDOERS_TARGET."
